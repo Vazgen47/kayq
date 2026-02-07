@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* 1. Global Reset & Base Styles */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    height: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    @apply font-sans bg-white text-zinc-900;
+  }
+
+  /* Տեքստը նշելու (selection) գույնը */
+  ::selection {
+    @apply bg-[#FFB600] text-black;
+  }
+}
+
+/* 2. Custom Animations */
+@layer components {
+  /* Arrow Animation */
+  .arrow {
+    animation: bounce-custom 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce-custom {
+    0%, 100% { transform: translateY(-10px); }
+    40%, 80% { transform: translateY(0px); }
+  }
+
+  /* Rotate Icon on Parent Hover */
+  .devParent:hover .devIcon {
+    transition: all 0.5s ease;
+    transform: rotate(360deg);
+  }
+
+  /* Hide Scrollbar but keep functionality */
+  .service-menu::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 3. Optimized Media Queries */
+
+/* --- Mobile (Extra Small) --- */
+@media (max-width: 425px) {
+  .lastDiv { flex-direction: column; }
+  .latestImg { height: 12.5vw; }
+  .latestHead, .latestRead, .latestRead i { font-size: 3.5vw; }
+  
+  .devParent {
+    flex-direction: column;
+    @apply text-center gap-4;
+  }
+  
+  .devParent img {
+    height: 9rem;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  .mobileMenu li, 
+  .mobileMenu button,
+  .serHead i, h4,
+  .serPara i, h4,
+  .proMenu li, i {
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Mobile to Tablet Transition --- */
+@media (max-width: 530px) {
+  .inputCol, .inputGap {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .latestCard {
+    @apply flex flex-col items-center text-center p-4 w-full;
+  }
+  
+  .latestCard img {
+    width: 100%;
+    height: auto;
+    @apply rounded-xl;
+  }
+  
+  .latestHead { text-align: center; }
+}
+
+/* --- Hero Section Specific Adjustments --- */
+@media (min-width: 390px) and (max-width: 589px) {
+  .hello { right: -30%; }
+  .hello h1 { font-size: 7rem; }
+  .mini-head svg { width: 1.5rem; }
+  .mini-head h3 { font-size: 1.5rem; }
+  .head-para h1 { font-size: 1.9rem; }
+  .head-para p { font-size: 1.1rem; }
+}
+
+/* --- Tablet Mini --- */
+@media (min-width: 500px) and (max-width: 639px) {
+  .menu { font-size: 37px; }
+  .logo { width: 17rem; }
+  .slide-head { font-size: 1.8rem; }
+  .slide-para { font-size: 1rem; }
+}
+
+@media (min-width: 590px) and (max-width: 639px) {
+  .hello { right: -40%; }
+}
+
+/* --- Desktop Optimized --- */
+@media (min-width: 1200px) {
+  .hello {
+    right: -10%;
+    @apply opacity-20; /* Որպեսզի հետնաֆոնում շատ չխանգարի կարդալուն */
+  }
+}
